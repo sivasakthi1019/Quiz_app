@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizSphere Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-shape shape-1" aria-hidden="true"></div>
+  <div class="bg-shape shape-2" aria-hidden="true"></div>
+  <div class="bg-shape shape-3" aria-hidden="true"></div>
+
+  <main class="app" aria-live="polite">
+    <header class="app-header glass">
+      <div>
+        <p class="eyebrow">Portfolio Project</p>
+        <h1>QuizSphere Pro</h1>
+      </div>
+      <button id="theme-toggle" class="chip" type="button" aria-label="Toggle theme">Toggle Theme</button>
+    </header>
+
+    <section id="landing-view" class="view glass active" aria-labelledby="landing-title">
+      <h2 id="landing-title">Start Your Quiz Challenge</h2>
+      <p class="muted">Choose category and difficulty, then test your skills with a modern interactive quiz experience.</p>
+      <form id="setup-form" class="grid" novalidate>
+        <label>
+          Name
+          <input id="username" name="username" type="text" maxlength="24" placeholder="Enter your name" required />
+        </label>
+        <label>
+          Category
+          <select id="category" name="category" required></select>
+        </label>
+        <label>
+          Difficulty
+          <select id="difficulty" name="difficulty" required>
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <label>
+          Questions
+          <select id="question-count" name="questionCount">
+            <option value="8">8</option>
+            <option value="10" selected>10</option>
+            <option value="12">12</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary">Start Quiz</button>
+      </form>
+      <div class="nav-row">
+        <button id="resume-btn" type="button" class="btn btn-ghost">Resume Last Quiz</button>
+      </div>
+      <section class="leaderboard-panel" aria-labelledby="leaderboard-title">
+        <div class="panel-head">
+          <h3 id="leaderboard-title">Leaderboard</h3>
+          <button id="clear-leaderboard" type="button" class="btn btn-ghost">Clear</button>
+        </div>
+        <div id="leaderboard" class="leaderboard"></div>
+      </section>
+    </section>
+
+    <section id="quiz-view" class="view glass" aria-labelledby="quiz-title">
+      <div class="panel-head">
+        <h2 id="quiz-title">Quiz In Progress</h2>
+        <div class="badge-wrap">
+          <span id="category-badge" class="chip"></span>
+          <span id="difficulty-badge" class="chip"></span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card">
+          <h3>Progress</h3>
+          <p id="progress-text">1 / 10</p>
+        </article>
+        <article class="stat-card">
+          <h3>Score</h3>
+          <p id="score-text">0</p>
+        </article>
+        <article class="stat-card">
+          <h3>Time Left</h3>
+          <p id="timer-text">20s</p>
+        </article>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="progress-fill"></div>
+      </div>
+      <div class="timer-track" aria-hidden="true">
+        <div id="timer-fill"></div>
+      </div>
+
+      <article class="question-card">
+        <h3 id="question-title"></h3>
+        <div id="answers" class="answers" role="radiogroup" aria-label="Answer options"></div>
+      </article>
+
+      <nav class="nav-row" aria-label="Question navigation">
+        <button id="prev-btn" class="btn btn-ghost" type="button">Previous</button>
+        <button id="next-btn" class="btn btn-primary" type="button">Next</button>
+      </nav>
+    </section>
+
+    <section id="result-view" class="view glass" aria-labelledby="result-title">
+      <h2 id="result-title">Quiz Completed</h2>
+      <p id="result-summary" class="muted"></p>
+
+      <section class="analytics" aria-labelledby="analytics-title">
+        <h3 id="analytics-title">Performance Analytics</h3>
+        <div class="stats-grid">
+          <article class="stat-card"><h4>Percentage</h4><p id="percentage"></p></article>
+          <article class="stat-card"><h4>Correct</h4><p id="correct-count"></p></article>
+          <article class="stat-card"><h4>Wrong</h4><p id="wrong-count"></p></article>
+          <article class="stat-card"><h4>Avg. Time</h4><p id="avg-time"></p></article>
+        </div>
+      </section>
+
+      <section class="review" aria-labelledby="review-title">
+        <h3 id="review-title">Review Answers</h3>
+        <div id="review-list" class="review-list"></div>
+      </section>
+
+      <div class="nav-row">
+        <button id="certificate-btn" class="btn btn-secondary" type="button">Download Certificate (PDF)</button>
+        <button id="restart-btn" class="btn btn-primary" type="button">Restart Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
